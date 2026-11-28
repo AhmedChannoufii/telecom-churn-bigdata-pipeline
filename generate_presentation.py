@@ -189,7 +189,64 @@ def create_presentation(output_path):
         p2.space_before = Pt(3)
 
     # =========================================================================
-    # SLIDE 4 : La Stratégie d'Offres de Rétention
+    # SLIDE 4 : Feature Engineering : Les 46 Variables Comportementales
+    # =========================================================================
+    s_feat = prs.slides.add_slide(blank_layout)
+    add_header(s_feat, "Feature Engineering : Les 46 Variables Comportementales")
+    add_footer(s_feat)
+
+    feat_groups = [
+        ("📋 Contrat & Profil (2 vars)", "Ancienneté & Statut", 
+         "• ANC_M : Ancienneté du client en mois.\n• STATUT : État de la ligne et du contrat.\n• Impact : La fidélité historique réduit le risque de départ."),
+        ("📞 Trafic Voix (10 vars)", "Appels Entrants & Sortants", 
+         "• Volume m0, mois actifs, récence (derniers appels).\n• Durée totale et tendances (m0 / moy(m1, m2)).\n• Impact : L'effondrement des appels voix signale le Churn."),
+        ("🌐 Internet Mobile (4 vars)", "Sessions Data 4G / 5G", 
+         "• internet_m0 : Volume Data consommé en Mo.\n• Récence, mois actifs et tendance de trafic.\n• Impact : La perte de consommation data précède la résiliation."),
+        ("💳 Recharges & Dépenses (10 vars)", "Comportement Financier", 
+         "• Montant total et nombre de recharges en m0.\n• Grandes recharges et tendances de dépenses.\n• Impact : Chute du solde = baromètre n°1 d'insatisfaction."),
+        ("📩 SMS & Forfaits (18 vars)", "Services & Pass Data", 
+         "• SMS entrants/sortants (m0, récence, tendances).\n• Nombre et montant des pass data souscrits.\n• Impact : Arrêt des forfaits habituels = alerte immédiate."),
+        ("💰 Revenu & Performance (2 vars)", "ARPU & Modélisation ML", 
+         "• revenu_m0 et revenu_tendance (chiffre d'affaires).\n• Normalisation StandardScaler sur 46 features.\n• Performance : F1-Score 88.7% | Rappel 92.4%.")
+    ]
+
+    for i, (g_title, g_sub, g_desc) in enumerate(feat_groups):
+        col_idx = i % 3
+        row_idx = i // 3
+        left = Inches(0.8 + col_idx * 3.95)
+        top = Inches(1.85 + row_idx * 2.45)
+        
+        card = s_feat.shapes.add_shape(MSO_SHAPE.ROUNDED_RECTANGLE, left, top, Inches(3.8), Inches(2.3))
+        card.fill.solid()
+        card.fill.fore_color.rgb = c_card_bg
+        card.line.color.rgb = c_blue if i == 5 else RGBColor(203, 213, 224)
+        
+        ctf = card.text_frame
+        ctf.word_wrap = True
+        ctf.margin_left = ctf.margin_right = Inches(0.2)
+        ctf.margin_top = Inches(0.15)
+        
+        p = ctf.paragraphs[0]
+        p.text = g_title
+        p.font.size = Pt(13)
+        p.font.bold = True
+        p.font.color.rgb = c_navy
+        
+        p_sub = ctf.add_paragraph()
+        p_sub.text = g_sub
+        p_sub.font.size = Pt(10)
+        p_sub.font.bold = True
+        p_sub.font.color.rgb = c_coral
+        p_sub.space_before = Pt(2)
+        
+        p_desc = ctf.add_paragraph()
+        p_desc.text = g_desc
+        p_desc.font.size = Pt(10)
+        p_desc.font.color.rgb = c_dark
+        p_desc.space_before = Pt(4)
+
+    # =========================================================================
+    # SLIDE 5 : La Stratégie d'Offres de Rétention
     # =========================================================================
     s4 = prs.slides.add_slide(blank_layout)
     add_header(s4, "La Solution Métier : Offres de Rétention Personnalisées")
@@ -314,7 +371,7 @@ def create_presentation(output_path):
 
     rows = 5
     cols = 4
-    table_shape = s6.shapes.add_table(rows, cols, Inches(0.8), Inches(1.9), Inches(11.7), Inches(4.5))
+    table_shape = s6.shapes.add_table(rows, cols, Inches(0.8), Inches(1.8), Inches(11.7), Inches(3.4))
     table = table_shape.table
 
     table.columns[0].width = Inches(2.7)
@@ -345,10 +402,36 @@ def create_presentation(output_path):
                 cell.fill.solid()
                 cell.fill.fore_color.rgb = c_white if r_idx % 2 != 0 else c_card_bg
                 p.font.color.rgb = c_dark
-                p.font.size = Pt(12)
+                p.font.size = Pt(11)
                 if c_idx == 0:
                     p.font.bold = True
                     p.font.color.rgb = c_navy
+
+    # Caption analytique demandée sous le tableau du Benchmark
+    caption_box = s6.shapes.add_shape(MSO_SHAPE.ROUNDED_RECTANGLE, Inches(0.8), Inches(5.45), Inches(11.7), Inches(1.45))
+    caption_box.fill.solid()
+    caption_box.fill.fore_color.rgb = RGBColor(235, 248, 255)
+    caption_box.line.color.rgb = c_blue
+
+    c_tf = caption_box.text_frame
+    c_tf.word_wrap = True
+    c_tf.margin_left = c_tf.margin_right = Inches(0.3)
+    c_tf.margin_top = Inches(0.18)
+
+    cp0 = c_tf.paragraphs[0]
+    cp0.text = "💡 Caption Analytique & Enseignement Clé pour la Rétention :"
+    cp0.font.bold = True
+    cp0.font.size = Pt(13)
+    cp0.font.color.rgb = c_navy
+
+    cp1 = c_tf.add_paragraph()
+    cp1.text = (
+        "• Goulot d'étranglement CSV : Avec plus de 2 minutes de latence en écriture séquentielle non compressée, le format CSV dépasse la fenêtre d'intervention (< 48h) : le client a déjà acheté une SIM concurrente.\n"
+        "• Avantage Décisif Parquet : Grâce au stockage colonnaire compressé Snappy (0.029s et -78% de taille), le pipeline alimente instantanément la campagne de rétention massive pour retenir les 6 001 clients."
+    )
+    cp1.font.size = Pt(11)
+    cp1.font.color.rgb = c_dark
+    cp1.space_before = Pt(3)
 
     # =========================================================================
     # SLIDE 7 : Démonstration du Dashboard & Simulateur d'Offres
