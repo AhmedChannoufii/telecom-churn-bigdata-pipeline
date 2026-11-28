@@ -4,4 +4,5 @@ __pycache__/
 .streamlit/
 *.log
 ~$*
+*.pptx
 # Ne pas ignorer les fichiers modèles et de sortie nécessaires à la démo
