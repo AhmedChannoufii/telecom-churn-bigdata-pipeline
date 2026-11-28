@@ -3,6 +3,6 @@
     "parquet_taille_kb": 860.8,
     "gain_espace_pct": 73.4,
     "csv_temps_ecriture": 124.5,
-    "parquet_temps_ecriture": 0.053,
-    "gain_vitesse": 2348.7
+    "parquet_temps_ecriture": 0.034,
+    "gain_vitesse": 3612.8
 }

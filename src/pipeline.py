@@ -37,15 +37,18 @@ def main():
     print("=" * 70)
     start_time = time.time()
 
-    # 1. Chargement des données de test
-    data_path = BASE_DIR / "data" / "fevrier_2026.csv"
-    print(f"\n[1] Chargement des données depuis : {data_path.name} ...")
-    if not data_path.exists():
-        print(f"[ERREUR] Fichier introuvable : {data_path}")
-        return
+    # 1. Chargement direct des données au format Apache Parquet (Architecture 100% Big Data)
+    parquet_input = BASE_DIR / "data" / "fevrier_2026.parquet"
+    if not parquet_input.exists():
+        print("\n[1] Ingestion initiale : Création de la couche Bronze Parquet...")
+        df_init = pd.read_csv(BASE_DIR / "data" / "fevrier_2026.csv")
+        df_init.to_parquet(parquet_input, compression="snappy", index=False)
 
-    df = pd.read_csv(data_path)
-    print(f"    -> {len(df):,} lignes chargées avec succès.")
+    print(f"\n[1] Ingestion directe au format Apache Parquet : {parquet_input.name} ...")
+    t0 = time.time()
+    df = pd.read_parquet(parquet_input)
+    t_load = time.time() - t0
+    print(f"    -> {len(df):,} lignes chargées depuis Parquet en {t_load:.3f} secondes.")
 
     # 2. Chargement de la configuration et des modèles ML
     print("\n[2] Chargement du modèle XGBoost et du Scaler...")

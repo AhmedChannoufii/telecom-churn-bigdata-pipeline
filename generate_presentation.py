@@ -158,10 +158,10 @@ def create_presentation(output_path):
     add_footer(s3)
 
     layers = [
-        ("1. Ingestion Multi-Sources", "Logs Bruts Télécom", "CDRs Appels (Sortant/Entrant), Sessions Data, Recharges, Forfaits USSD."),
-        ("2. Moteur de Calcul Scalable", "Préparation & ETL", "Fusion et alignement dynamique des 46 variables comportementales par contrat client."),
-        ("3. Inférence Machine Learning", "XGBoost & Offres", "Calcul de la probabilité de Churn en 0.07s et attribution automatique de l'offre de rétention."),
-        ("4. Data Lake & Dashboard", "Parquet & Streamlit", "Persistance optimisée en Apache Parquet Snappy et monitoring web avec simulateur d'offres.")
+        ("1. Ingestion Multi-Sources", "Logs Bruts & Couche Bronze", "CDRs Appels (Sortant/Entrant), Sessions Data, Recharges, Forfaits USSD convertis en Data Lake."),
+        ("2. Moteur Parquet Natif", "Data Lake Parquet (Silver)", "Le modèle XGBoost ingère directement le format Apache Parquet (46 variables), éliminant la lenteur du CSV."),
+        ("3. Inférence Scalable", "XGBoost & Recommandation", "Inférence ultra-rapide (~416 000 clients/s) et attribution automatique de l'offre de rétention adaptée."),
+        ("4. Data Lake Gold & Dashboard", "Parquet Gold & Streamlit", "Persistance en Parquet compressé Snappy et déclenchement de la Campagne Massive en 1 clic.")
     ]
 
     for i, (l_title, l_tool, l_desc) in enumerate(layers):

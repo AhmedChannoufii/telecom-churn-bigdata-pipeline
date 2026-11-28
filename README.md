@@ -10,10 +10,10 @@ Ce projet transpose les travaux de modélisation Machine Learning du PFE vers un
 
 ```mermaid
 flowchart LR
-    A["Données de Test Télécom\n(fevrier_2026.csv - 34,000 clients)"] --> B["Moteur Big Data ETL\n(Ingestion & Normalisation 46 Features)"]
-    B --> C["Inférence Machine Learning\n(Modèle XGBoost Pré-entraîné)"]
-    C --> D["Data Lake (Format Parquet)\nCompression Snappy (558 KB)"]
-    D --> E["Tableau de Bord Streamlit\n(Visualisation & Alertes Rétention)"]
+    A["Données Télécom Parquet\n(fevrier_2026.parquet - 4.5 MB)"] --> B["Moteur Big Data ETL\n(Ingestion & Normalisation 46 Features)"]
+    B --> C["Inférence Machine Learning\n(Modèle XGBoost sur Parquet)"]
+    C --> D["Data Lake (Format Parquet Gold)\nPrédictions + Offres (0.84 MB)"]
+    D --> E["Tableau de Bord Streamlit\n(Campagne Massive 6,001 Churners)"]
 ```
 
 ---

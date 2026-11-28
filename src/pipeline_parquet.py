@@ -18,11 +18,17 @@ def main():
     print("=" * 65)
     t_start = time.time()
 
-    # 1. Chargement des données
-    data_path = BASE_DIR / "data" / "fevrier_2026.csv"
-    print(f"\n[1] Chargement des données ({data_path.name})...")
-    df = pd.read_csv(data_path)
-    print(f"    -> {len(df):,} clients chargés.")
+    # 1. Chargement direct des données depuis Apache Parquet (Native Data Lake)
+    parquet_input = BASE_DIR / "data" / "fevrier_2026.parquet"
+    if not parquet_input.exists():
+        df_init = pd.read_csv(BASE_DIR / "data" / "fevrier_2026.csv")
+        df_init.to_parquet(parquet_input, compression="snappy", index=False)
+
+    print(f"\n[1] Chargement direct depuis Apache Parquet ({parquet_input.name})...")
+    t0 = time.time()
+    df = pd.read_parquet(parquet_input)
+    t_load = time.time() - t0
+    print(f"    -> {len(df):,} clients chargés depuis Parquet en {t_load:.3f}s.")
 
     # 2. Modèle et Inférence
     print("\n[2] Chargement du modèle et calcul des prédictions...")
