@@ -67,7 +67,7 @@ def build_presentation(output_path):
         p1.font.color.rgb = c_white
         p1.space_before = Pt(3)
 
-    def add_footer(slide, slide_num, total_slides=8):
+    def add_footer(slide, slide_num, total_slides=9):
         footer_box = slide.shapes.add_textbox(Inches(0.8), Inches(7.0), Inches(11.7), Inches(0.4))
         tf = footer_box.text_frame
         p = tf.paragraphs[0]
@@ -128,11 +128,89 @@ def build_presentation(output_path):
     cp2.space_before = Pt(4)
 
     # =========================================================================
-    # SLIDE 2 : 1. Le Problème (Pourquoi le Churn est un Défi Big Data ?)
+    # SLIDE 2 : Contexte Métier : Pourquoi la Détection du Churn est Vitale ?
+    # =========================================================================
+    s_biz = prs.slides.add_slide(blank_layout)
+    add_header(s_biz, "Contexte Métier : Pourquoi ce Modèle de Churn est Vital ?", "ENJEUX ÉCONOMIQUES TÉLÉCOM")
+    add_footer(s_biz, 2, 9)
+
+    biz_cards = [
+        ("📉 1. Marché Saturé & Guerre des Prix", "Pénétration > 120%", 
+         "• Le marché télécom est saturé : chaque citoyen possède déjà 1 ou 2 puces SIM.\n"
+         "• La croissance par acquisition de nouveaux clients est quasi-impossible.\n"
+         "• L'unique levier de croissance consiste à verrouiller son parc abonnés."),
+        ("💸 2. Coût d'Acquisition vs Rétention", "Règle Économique 5x à 7x", 
+         "• Acquérir un nouveau client coûte 5 à 7 fois plus cher que de retenir un client existant.\n"
+         "• Publicité massive, commissions des boutiques et puces gratuites détruisent les marges.\n"
+         "• La rétention proactive est l'investissement le plus rentable de l'opérateur."),
+        ("🔇 3. Le Phénomène du Churn Silencieux", "Départ sans Préavis", 
+         "• Dans le prépayé (80% du parc), le client ne résilie pas par contrat : il cesse de recharger et éteint sa SIM.\n"
+         "• Sans modèle prédictif, l'opérateur constate le départ des semaines plus tard (trop tard).\n"
+         "• Le modèle ML détecte les signaux faibles avant l'abandon de la ligne."),
+        ("🩸 4. L'Hémorragie Financière Directe", "Perte Sèche d'ARPU", 
+         "• Chaque client perdu représente la perte définitive de ses recharges mensuelles à vie.\n"
+         "• Pour 6 001 clients à 25 DT/mois, c'est 1.8 Million DT de CA détruit chaque année.\n"
+         "• Le modèle agit comme un bouclier financier pour stabiliser les revenus.")
+    ]
+
+    for i, (title, sub, desc) in enumerate(biz_cards):
+        left = Inches(0.8 + i * 2.95)
+        card = s_biz.shapes.add_shape(MSO_SHAPE.ROUNDED_RECTANGLE, left, Inches(1.85), Inches(2.85), Inches(3.6))
+        card.fill.solid()
+        card.fill.fore_color.rgb = c_card_bg
+        card.line.color.rgb = c_coral if i == 1 or i == 2 else c_border
+        
+        ctf = card.text_frame
+        ctf.word_wrap = True
+        ctf.margin_left = ctf.margin_right = Inches(0.2)
+        ctf.margin_top = Inches(0.2)
+        
+        p = ctf.paragraphs[0]
+        p.text = title
+        p.font.size = Pt(13)
+        p.font.bold = True
+        p.font.color.rgb = c_navy
+        
+        p_sub = ctf.add_paragraph()
+        p_sub.text = sub
+        p_sub.font.size = Pt(10)
+        p_sub.font.bold = True
+        p_sub.font.color.rgb = c_coral if i == 1 or i == 2 else c_blue
+        p_sub.space_before = Pt(2)
+        
+        p_desc = ctf.add_paragraph()
+        p_desc.text = desc
+        p_desc.font.size = Pt(10)
+        p_desc.font.color.rgb = c_dark
+        p_desc.space_before = Pt(8)
+
+    # Bannière Inférieure Résumé Métier
+    b_biz = s_biz.shapes.add_shape(MSO_SHAPE.ROUNDED_RECTANGLE, Inches(0.8), Inches(5.65), Inches(11.7), Inches(1.15))
+    b_biz.fill.solid()
+    b_biz.fill.fore_color.rgb = c_card_blue
+    b_biz.line.color.rgb = c_blue
+    b_biz_tf = b_biz.text_frame
+    b_biz_tf.margin_left = Inches(0.3)
+    b_biz_tf.margin_top = Inches(0.18)
+    
+    bbp0 = b_biz_tf.paragraphs[0]
+    bbp0.text = "🎯 Synthèse Métier : Pourquoi avons-nous conçu ce modèle ?"
+    bbp0.font.size = Pt(13)
+    bbp0.font.bold = True
+    bbp0.font.color.rgb = c_navy
+    
+    bbp1 = b_biz_tf.add_paragraph()
+    bbp1.text = "Dans un marché télécom ultra-concurrentiel et saturé, ce modèle prédictif n'est pas un gadget de Data Science : c'est un système défensif vital qui transforme des données de trafic brutes en actions marketing immédiates pour stopper la fuite des clients vers la concurrence."
+    bbp1.font.size = Pt(11)
+    bbp1.font.color.rgb = c_dark
+    bbp1.space_before = Pt(3)
+
+    # =========================================================================
+    # SLIDE 3 : 1. Le Problème Technique (Pourquoi le Churn est un Défi Big Data ?)
     # =========================================================================
     s2 = prs.slides.add_slide(blank_layout)
-    add_header(s2, "1. La Problématique : Pourquoi le Churn est un Défi Big Data ?")
-    add_footer(s2, 2)
+    add_header(s2, "1. La Problématique Big Data : Volume, Variété & Vélocité")
+    add_footer(s2, 3, 9)
 
     problems = [
         ("📦 1. Le Volume Massif", "Des Millions d'Événements / Jour", 
@@ -182,7 +260,7 @@ def build_presentation(output_path):
     # =========================================================================
     s3 = prs.slides.add_slide(blank_layout)
     add_header(s3, "2. Notre Démarche : Architecture Scalable & Modèle XGBoost")
-    add_footer(s3, 3)
+    add_footer(s3, 4, 9)
 
     # Colonne Gauche : Les 4 Couches de l'Architecture
     layers = [
@@ -262,7 +340,7 @@ def build_presentation(output_path):
     # =========================================================================
     s4 = prs.slides.add_slide(blank_layout)
     add_header(s4, "3. La Solution Technique : Apache Parquet vs CSV (Benchmark)")
-    add_footer(s4, 4)
+    add_footer(s4, 5, 9)
 
     # Colonne Gauche : Les 2 Captures Réelles du Terminal
     # Capture CSV (En haut)
@@ -370,11 +448,11 @@ def build_presentation(output_path):
     p_cap_desc.space_before = Pt(4)
 
     # =========================================================================
-    # SLIDE 5 : 4. Les Options pour Améliorer les Résultats (Offres de Rétention)
+    # SLIDE 6 : 4. Les Options pour Améliorer les Résultats (Offres de Rétention)
     # =========================================================================
     s5 = prs.slides.add_slide(blank_layout)
     add_header(s5, "4. Options Développées : 4 Offres de Rétention Personnalisées")
-    add_footer(s5, 5)
+    add_footer(s5, 6, 9)
 
     offers = [
         ("👑 Pack Fidélité VIP", "2 077 Clients Ciblés", "Clients à Forte Ancienneté (> 3 ans)", 
@@ -447,11 +525,11 @@ def build_presentation(output_path):
     bp1.space_before = Pt(3)
 
     # =========================================================================
-    # SLIDE 6 : 5. Affichage des Résultats (Partie 1 : KPIs & Graphiques)
+    # SLIDE 7 : 5. Affichage des Résultats (Partie 1 : KPIs & Graphiques)
     # =========================================================================
     s6 = prs.slides.add_slide(blank_layout)
     add_header(s6, "5. Affichage des Résultats : Dashboard & KPIs Décisionnels")
-    add_footer(s6, 6)
+    add_footer(s6, 7, 9)
 
     # Image Header + 4 KPIs
     if os.path.exists(img_dash_kpi):
@@ -497,11 +575,11 @@ def build_presentation(output_path):
         run.font.color.rgb = c_dark
 
     # =========================================================================
-    # SLIDE 7 : 5. Affichage des Résultats (Partie 2 : Ciblage & Campagne Massive)
+    # SLIDE 8 : 5. Affichage des Résultats (Partie 2 : Ciblage & Campagne Massive)
     # =========================================================================
     s7 = prs.slides.add_slide(blank_layout)
     add_header(s7, "5. Action Opérationnelle : Ciblage & Campagne de Rétention Massive")
-    add_footer(s7, 7)
+    add_footer(s7, 8, 9)
 
     # Capture Tableau des Clients (Gauche)
     if os.path.exists(img_dash_table):
@@ -547,11 +625,11 @@ def build_presentation(output_path):
         run.font.color.rgb = c_dark
 
     # =========================================================================
-    # SLIDE 8 : Conclusion & Valeur Ajoutée
+    # SLIDE 9 : Conclusion & Valeur Ajoutée
     # =========================================================================
     s8 = prs.slides.add_slide(blank_layout)
     add_header(s8, "Conclusion : Bilan & Valeur Ajoutée du Projet")
-    add_footer(s8, 8)
+    add_footer(s8, 9, 9)
 
     # Bloc Gauche : Valeur Technique Big Data
     c_left = s8.shapes.add_shape(MSO_SHAPE.ROUNDED_RECTANGLE, Inches(0.8), Inches(1.8), Inches(5.7), Inches(4.9))
